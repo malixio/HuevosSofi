@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Reglas para usuarios
+    match /users/{userId} {
+      // Los usuarios pueden crear su propia cuenta
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Los usuarios solo pueden leer, actualizar y eliminar sus propios datos
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+
+      // Reglas para el carrito de compras de un usuario
+      match /cart/{cartItemId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Reglas para productos
+    match /products/{productId} {
+      // Cualquier usuario autenticado puede leer productos
+      allow read: if request.auth != null;
+      // Solo los 'Vendedor' pueden escribir/crear productos
+      allow write: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.tipo == 'Vendedor';
+    }
+  }
+}

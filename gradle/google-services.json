@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "278179679545",
+    "project_id": "apk-huevos",
+    "storage_bucket": "apk-huevos.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:278179679545:android:c349cd361b256585dfece8",
+        "android_client_info": {
+          "package_name": "com.example.apk_huevos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANC8yryescRv0G2CLru_nWyANMa7LHo4Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
